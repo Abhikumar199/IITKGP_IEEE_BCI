@@ -1,0 +1,17 @@
+
+# Large preprocessing caches
+Results/**/cache_preproc/
+
+# Experimental data
+Results/**/*.npz
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.log
