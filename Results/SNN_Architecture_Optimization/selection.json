@@ -1,0 +1,130 @@
+{
+ "S3a:readout": {
+  "adopted": true,
+  "winner": "readout=perstep",
+  "changes": {
+   "readout": "perstep"
+  },
+  "delta": 0.2098927076411654,
+  "control_val_auc": 0.6008579047154017,
+  "minutes": 40.63375572363535
+ },
+ "S2:capacity_depth": {
+  "adopted": true,
+  "winner": "1 spiking layer (64)",
+  "changes": {
+   "n_layers": 1
+  },
+  "delta": 0.014483293982467949,
+  "control_val_auc": 0.8107506123565671,
+  "minutes": 28.699906225999197
+ },
+ "S1:training": {
+  "adopted": false,
+  "winner": "epochs=60",
+  "changes": {},
+  "delta": 0.0010510887651127288,
+  "control_val_auc": 0.825233906339035,
+  "minutes": 15.164736557006837
+ },
+ "S3b:membrane": {
+  "adopted": false,
+  "winner": "beta lower (0.60-0.85)",
+  "changes": {},
+  "delta": 0.0035635170009871153,
+  "control_val_auc": 0.825233906339035,
+  "minutes": 9.273822935422261
+ },
+ "S3b:adaptation": {
+  "adopted": false,
+  "winner": "learnable heterogeneous adaptation",
+  "changes": {},
+  "delta": 0.004659423358209791,
+  "control_val_auc": 0.825233906339035,
+  "minutes": 18.229794883728026
+ },
+ "S3c:dropout": {
+  "adopted": false,
+  "winner": "dropout=0.1",
+  "changes": {},
+  "delta": 0.003746688183699276,
+  "control_val_auc": 0.825233906339035,
+  "minutes": 9.456409307320913
+ },
+ "S3c:weight_decay": {
+  "adopted": false,
+  "winner": "wd=0.0001",
+  "changes": {},
+  "delta": 0.0035737296052851253,
+  "control_val_auc": 0.825233906339035,
+  "minutes": 4.71549684604009
+ },
+ "S3c:surrogate": {
+  "adopted": false,
+  "winner": "surrogate slope=2",
+  "changes": {},
+  "delta": -0.0003256941163176652,
+  "control_val_auc": 0.825233906339035,
+  "minutes": 8.7889635125796
+ },
+ "S4:norm": {
+  "adopted": false,
+  "winner": "norm=per time-channel",
+  "changes": {},
+  "delta": 0.002115935300421423,
+  "control_val_auc": 0.825233906339035,
+  "minutes": 4.55387685696284
+ },
+ "S4:spatial": {
+  "adopted": false,
+  "winner": "spatial=4 ERP filters",
+  "changes": {},
+  "delta": 0.004178807573484988,
+  "control_val_auc": 0.825233906339035,
+  "minutes": 2.720911689599355
+ },
+ "S4:temporal": {
+  "adopted": true,
+  "winner": "temporal=+derivative",
+  "changes": {
+   "temporal": "deriv"
+  },
+  "delta": 0.00892584113559225,
+  "control_val_auc": 0.825233906339035,
+  "minutes": 5.614465113480886
+ },
+ "S5:init_gain": {
+  "adopted": false,
+  "winner": "init gain=3",
+  "changes": {},
+  "delta": -0.003222467671375129,
+  "control_val_auc": 0.8341597474746273,
+  "minutes": 5.595883548259735
+ },
+ "S5:temporal_supervision": {
+  "adopted": false,
+  "winner": "temporal evidence loss (per-step supervision)",
+  "changes": {},
+  "delta": -0.0036426933769153624,
+  "control_val_auc": 0.8341597474746273,
+  "minutes": 4.198686095078786
+ },
+ "S5:schedule": {
+  "adopted": false,
+  "winner": "plateau LR, 60 epochs",
+  "changes": {},
+  "delta": 0.004540711974359568,
+  "control_val_auc": 0.8341597474746273,
+  "minutes": 8.471590975920359
+ },
+ "S5:multiscale_input": {
+  "adopted": true,
+  "winner": "multi-scale causal input",
+  "changes": {
+   "ms": true
+  },
+  "delta": 0.014513857879842273,
+  "control_val_auc": 0.8341597474746273,
+  "minutes": 5.266233066717784
+ }
+}

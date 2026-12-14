@@ -1,0 +1,31 @@
+,value
+profile,standard
+hidden_layer_1,64
+hidden_layer_2,64
+dropout,0.2
+optimizer,AdamW
+lr,0.003
+weight_decay,0.001
+lr_schedule,"cosine, T_max=30"
+batch_size,256
+max_epochs,30
+early_stopping,"validation AUC, patience 6, min delta 1e-4"
+grad_clip,1.0
+loss,"class-weighted BCE, pos_weight=sqrt(n_neg/n_pos) (training split)"
+surrogate_slope,4.0
+firing_rate_target,0.1
+firing_rate_reg,0.01
+aug_shift_bins,2
+aug_noise,0.05
+threshold,1.0
+reset,soft (subtract threshold)
+input_encoding,"direct current injection of standardised EEG (50 steps x 8 channels, 16 ms per step)"
+lif_adaptation,none
+lif_n_params,4980
+lif_learned_beta_L1_mean,0.8828622698783875
+lif_learned_beta_L2_mean,0.8851341605186462
+adlif_base_adaptation,"fixed (fixed rho=0.9, learnable strength b)"
+adlif_base_n_params,5108
+adlif_base_learned_beta_L1_mean,0.8788360357284546
+adlif_base_learned_beta_L2_mean,0.895095944404602
+adlif_base_learned_adaptation_strength_L1_mean,0.20010995864868164

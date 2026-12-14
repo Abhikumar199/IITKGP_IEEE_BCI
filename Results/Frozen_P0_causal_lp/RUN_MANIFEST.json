@@ -1,0 +1,22 @@
+{
+ "participants": [
+  "SBJ01",
+  "SBJ02"
+ ],
+ "filter": "causal_lp",
+ "seeds": [
+  42,
+  123
+ ],
+ "frozen_cfg": {
+  "n_layers": 1,
+  "readout": "perstep",
+  "temporal": "deriv",
+  "ms": true
+ },
+ "frozen_id": "588406de",
+ "orig_id": "44f92c47",
+ "git": "19ac3c8",
+ "v5_sha256": "9a491ffc1abde05b1ba2b35eea47ffd5014a34f387bb887e1126c66d57480ae9",
+ "n_folds": 14
+}

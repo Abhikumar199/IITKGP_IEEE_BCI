@@ -1,0 +1,120 @@
+{
+ "created": "2026-11-02T04:03:06",
+ "participants": [
+  "SBJ01",
+  "SBJ02"
+ ],
+ "seeds": [
+  42,
+  123
+ ],
+ "split_seed_v5": 42,
+ "folds": [
+  "SBJ01/S01",
+  "SBJ01/S02",
+  "SBJ01/S03",
+  "SBJ01/S04",
+  "SBJ01/S05",
+  "SBJ01/S06",
+  "SBJ01/S07",
+  "SBJ02/S01",
+  "SBJ02/S02",
+  "SBJ02/S03",
+  "SBJ02/S04",
+  "SBJ02/S05",
+  "SBJ02/S06",
+  "SBJ02/S07"
+ ],
+ "models": {
+  "lif": "Standard LIF-SNN",
+  "adlif_base": "Adaptive-LIF SNN"
+ },
+ "profile": "standard",
+ "quick_check": false,
+ "v5_notebook": "Code_Final_V_5P.ipynb",
+ "v5_sha256": "9a491ffc1abde05b1ba2b35eea47ffd5014a34f387bb887e1126c66d57480ae9",
+ "job_signature": "30d20c5ba8",
+ "v5_patches": [
+  {
+   "v5_cell": 1,
+   "pattern": "^os\\.environ\\[\"P300_RESULTS\"\\] = .*$",
+   "replacement": "pass  # patched: V5 pointed P300_RESULTS at results_b256_check; this notebook sets it to OUT"
+  },
+  {
+   "v5_cell": 1,
+   "pattern": "^N_PARTICIPANTS = 5\\b",
+   "replacement": "N_PARTICIPANTS = len(DIAG_PARTICIPANTS)"
+  },
+  {
+   "v5_cell": 1,
+   "pattern": "^PARTICIPANTS = None\\b",
+   "replacement": "PARTICIPANTS = list(DIAG_PARTICIPANTS)"
+  },
+  {
+   "v5_cell": 1,
+   "pattern": "^DATA_ROOT = find_data_root\\(\\)",
+   "replacement": "DATA_ROOT = find_data_root() if not _PREPROC_VALID else Path(\".\")"
+  },
+  {
+   "v5_cell": 10,
+   "pattern": "^FOLDS_TO_RUN = .*$",
+   "replacement": "FOLDS_TO_RUN = DIAG_FOLDS"
+  }
+ ],
+ "rules": {
+  "approach_tol_auc": 0.02,
+  "chance_band": 0.05,
+  "underfit_train_auc": 0.7,
+  "overfit_gap": 0.1,
+  "gen_gap": 0.05,
+  "sparse_rate": 0.01,
+  "saturated_rate": 0.5,
+  "silent_frac": 0.5,
+  "saturated_frac": 0.25,
+  "unstable_rel_change": 0.25
+ },
+ "hyperparameters": {
+  "profile": "standard",
+  "hidden_layer_1": 64,
+  "hidden_layer_2": 64,
+  "dropout": 0.2,
+  "optimizer": "AdamW",
+  "lr": 0.003,
+  "weight_decay": 0.001,
+  "lr_schedule": "cosine, T_max=30",
+  "batch_size": 256,
+  "max_epochs": 30,
+  "early_stopping": "validation AUC, patience 6, min delta 1e-4",
+  "grad_clip": 1.0,
+  "loss": "class-weighted BCE, pos_weight=sqrt(n_neg/n_pos) (training split)",
+  "surrogate_slope": 4.0,
+  "firing_rate_target": 0.1,
+  "firing_rate_reg": 0.01,
+  "aug_shift_bins": 2,
+  "aug_noise": 0.05,
+  "threshold": 1.0,
+  "reset": "soft (subtract threshold)",
+  "input_encoding": "direct current injection of standardised EEG (50 steps x 8 channels, 16 ms per step)",
+  "lif_adaptation": "none",
+  "lif_n_params": 4980,
+  "lif_learned_beta_L1_mean": 0.8828622698783875,
+  "lif_learned_beta_L2_mean": 0.8851341605186462,
+  "adlif_base_adaptation": "fixed (fixed rho=0.9, learnable strength b)",
+  "adlif_base_n_params": 5108,
+  "adlif_base_learned_beta_L1_mean": 0.8788360357284546,
+  "adlif_base_learned_beta_L2_mean": 0.895095944404602,
+  "adlif_base_learned_adaptation_strength_L1_mean": 0.20010995864868164
+ },
+ "device": "cuda",
+ "torch": "2.6.0+cu124",
+ "python": "3.13.5",
+ "platform": "Windows-11-10.0.26340-SP0",
+ "cached_inputs": {
+  "preprocessed_tensors": "..\\Results\\SNN_Diagnostic_2P\\cache_preproc\\preprocessed_2P.npz",
+  "v5_cache_used_only_for_consistency_check": "results_5p_standard\\cache"
+ },
+ "threshold_rules": {
+  "cal_youden": "Youden J on calibration blocks (primary)",
+  "native_zero": "score >= 0 (secondary)"
+ }
+}

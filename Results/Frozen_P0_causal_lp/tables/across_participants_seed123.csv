@@ -1,0 +1,3 @@
+comparison,n_participants,mean_diff,sd_diff,participants_opt_higher,wilcoxon_p
+opt - lda,2,0.005733050489852398,0.03217499979607533,1,
+opt - orig,2,0.12889004329608056,0.06616782819402094,2,
