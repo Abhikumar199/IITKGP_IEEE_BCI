@@ -12,7 +12,7 @@ run() {   # out  participants  extra-models  seeds  name
   for a in 1 2 3; do
     echo "[$(date +%T)] $name attempt $a" >> "$LOG"
     FROZEN_EXTRA_ONLY=1 FROZEN_EXTRA=$extra FROZEN_SEEDS=$seeds FROZEN_FILTER=causal_lp FROZEN_OUT=$out FROZEN_PARTICIPANTS=$parts \
-      jupyter nbconvert --to notebook --execute SNN_Frozen_Run.ipynb --output "ovn_${name}.ipynb" --ExecutePreprocessor.timeout=-1 >> "$LOG" 2>&1 \
+      jupyter nbconvert --to notebook --execute SNN_Frozen_Run.ipynb --output-dir records/04_overnight --output "ovn_${name}.ipynb" --ExecutePreprocessor.timeout=-1 >> "$LOG" 2>&1 \
       && { echo "[$(date +%T)] $name OK" >> "$LOG"; return 0; }
     sleep 30
   done

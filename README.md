@@ -45,10 +45,10 @@ Run from `Analysis/` unless noted. The scripts assume my local paths (`E:\IIT KG
 | Step | What | Files | Output |
 | --- | --- | --- | --- |
 | 0 | Shared code: loading, preprocessing, models, training | `p300_utils.py` | |
-| 1 | Diagnosis and tuning on SBJ01, SBJ02 | `SNN_Diagnostic_2P.ipynb`, `opt_s1` ... `opt_s5`, `opt_ablation`, `opt_evidence`, `opt_final`, `SNN_Architecture_Optimization.ipynb` | `Results/SNN_Diagnostic_2P`, `Results/SNN_Architecture_Optimization` (holds `best_config.json`) |
-| 2 | Filter comparison (zero-phase, causal band-pass, causal low-pass) | `frozen_lda_zerophase`, `frozen_lda_causal_bp`, `frozen_lda_causal_lp` | `Results/Frozen_P0_lda_*` |
+| 1 | Diagnosis and tuning on SBJ01, SBJ02 | `SNN_Diagnostic_2P.ipynb`, `SNN_Architecture_Optimization.ipynb`; executed `opt_*` notebooks are in `Analysis/records/01_tuning` | `Results/SNN_Diagnostic_2P`, `Results/SNN_Architecture_Optimization` (holds `best_config.json`) |
+| 2 | Filter comparison (zero-phase, causal band-pass, causal low-pass) | `frozen_lda_zerophase`, `frozen_lda_causal_bp`, `frozen_lda_causal_lp` (in `Analysis/records/02_filter_comparison`) | `Results/Frozen_P0_lda_*` |
 | 3 | Frozen run, driven by `FROZEN_*` environment variables | `make_frozen_notebook.py` generates `SNN_Frozen_Run.ipynb` | `Results/Frozen_P0/P1/P2_causal_lp` |
-| 4 | Full chain for both seeds, with ablation and rate control | `overnight.sh` runs `ovn_p*_s*.ipynb`, then `overnight_summary.py` | `Results/OVERNIGHT_SUMMARY.md` |
+| 4 | Full chain for both seeds, with ablation and rate control | `overnight.sh` runs the notebooks saved in `Analysis/records/04_overnight`, then `overnight_summary.py` | `Results/OVERNIGHT_SUMMARY.md` |
 | 5 | Speller accuracy and DDM, all models | `ddm_all_models.py`; `transfer_optimized_to_ddm.py` for the earlier optimized-only version | `Results/DDM_All_Models`, `Results/SNN_DDM_Optimized` |
 | 6 | Efficiency from saved checkpoints | `resume_efficiency.sh` runs `efficiency_run.py`, `efficiency_bench.py`, `efficiency_report.py` | `Results/Efficiency` |
 | 7 | External BNCI2014-008 (run from `External/`) | `dl_2014_008.py`, `preprocess_external.py`, `make_external_notebook.py`, `run_bnci2014_008.sh`, `external_summary.py`, `speller_ddm_external.py` | `External/results/BNCI2014_008` |
