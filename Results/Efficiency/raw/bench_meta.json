@@ -1,0 +1,8 @@
+{
+ "gpu": "NVIDIA GeForce RTX 2050",
+ "torch": "2.6.0+cu124",
+ "cpu_count": 12,
+ "cpu_threads_default": 12,
+ "fold": "SBJ11/S01",
+ "seed": 42
+}
