@@ -47,8 +47,8 @@ Run from `Analysis/` unless noted. The scripts assume my local paths (`E:\IIT KG
 | 0 | Shared code: loading, preprocessing, models, training | `p300_utils.py` | |
 | 1 | Diagnosis and tuning on SBJ01, SBJ02 | `SNN_Diagnostic_2P.ipynb`, `SNN_Architecture_Optimization.ipynb`; executed `opt_*` notebooks are in `Analysis/records/01_tuning` | `Results/SNN_Diagnostic_2P`, `Results/SNN_Architecture_Optimization` (holds `best_config.json`) |
 | 2 | Filter comparison (zero-phase, causal band-pass, causal low-pass) | `frozen_lda_zerophase`, `frozen_lda_causal_bp`, `frozen_lda_causal_lp` (in `Analysis/records/02_filter_comparison`) | `Results/Frozen_P0_lda_*` |
-| 3 | Frozen run, driven by `FROZEN_*` environment variables | `make_frozen_notebook.py` generates `SNN_Frozen_Run.ipynb` | `Results/Frozen_P0/P1/P2_causal_lp` |
-| 4 | Full chain for both seeds, with ablation and rate control | `overnight.sh` runs the notebooks saved in `Analysis/records/04_overnight`, then `overnight_summary.py` | `Results/OVERNIGHT_SUMMARY.md` |
+| 3 | Frozen run, driven by `FROZEN_*` environment variables | `make_frozen_notebook.py` generates `SNN_Frozen_Run.ipynb` | `Results/Frozen_P0/P1/P2_causal_lp` (first executed runs in `Analysis/records/03_first_frozen_runs`) |
+| 4 | Full chain for both seeds, with ablation and rate control | `overnight.sh` executes `SNN_Frozen_Run.ipynb` per phase and seed (executed copies go to `Analysis/records/04_overnight`), then runs `overnight_summary.py` | `Results/OVERNIGHT_SUMMARY.md` |
 | 5 | Speller accuracy and DDM, all models | `ddm_all_models.py`; `transfer_optimized_to_ddm.py` for the earlier optimized-only version | `Results/DDM_All_Models`, `Results/SNN_DDM_Optimized` |
 | 6 | Efficiency from saved checkpoints | `resume_efficiency.sh` runs `efficiency_run.py`, `efficiency_bench.py`, `efficiency_report.py` | `Results/Efficiency` |
 | 7 | External BNCI2014-008 (run from `External/`) | `dl_2014_008.py`, `preprocess_external.py`, `make_external_notebook.py`, `run_bnci2014_008.sh`, `external_summary.py`, `speller_ddm_external.py` | `External/results/BNCI2014_008` |
@@ -75,7 +75,7 @@ Run from `Analysis/` unless noted. The scripts assume my local paths (`E:\IIT KG
 
 ## Repository layout
 
-- `Analysis/`: notebooks, scripts and the plans. See [Analysis/README.md](Analysis/README.md).
+- `Analysis/`: the runnable pipeline (notebooks, scripts, plans), plus `records/` (executed notebooks from tuning, the filter comparison, first runs and the overnight chain) and `legacy/` (the early single-participant version). See [Analysis/README.md](Analysis/README.md).
 - `External/`: the BNCI2014-008 pipeline, plan and results. See [External/README.md](External/README.md).
 - `Results/`: result tables, reports and per-run outputs, including checkpoints. See [Results/README.md](Results/README.md).
 - `PApers/`: the paper draft and background reading.
