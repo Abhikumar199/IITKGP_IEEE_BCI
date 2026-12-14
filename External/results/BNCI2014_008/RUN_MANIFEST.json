@@ -1,0 +1,27 @@
+{
+ "participants": [
+  "S01",
+  "S02",
+  "S03",
+  "S04",
+  "S05",
+  "S06",
+  "S07",
+  "S08"
+ ],
+ "filter": "causal_lp",
+ "seeds": [
+  123
+ ],
+ "frozen_cfg": {
+  "n_layers": 1,
+  "readout": "perstep",
+  "temporal": "deriv",
+  "ms": true
+ },
+ "frozen_id": "588406de",
+ "orig_id": "44f92c47",
+ "git": "c0be1ac",
+ "v5_sha256": "9a491ffc1abde05b1ba2b35eea47ffd5014a34f387bb887e1126c66d57480ae9",
+ "n_folds": 56
+}
