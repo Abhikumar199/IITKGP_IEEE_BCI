@@ -1,0 +1,31 @@
+{
+ "dataset": "bciaut_P0",
+ "participants": [
+  "SBJ01",
+  "SBJ02"
+ ],
+ "filter": "causal_lp",
+ "seeds": [
+  123
+ ],
+ "hp": {
+  "F1": 8,
+  "D": 2,
+  "F2": 16,
+  "kern": 32,
+  "sep_kern": 8,
+  "pool1": 2,
+  "pool2": 4,
+  "dropout": 0.5,
+  "maxnorm_dw": 1.0,
+  "maxnorm_fc": 0.25,
+  "lr": 0.001,
+  "batch": 64,
+  "max_epochs": 100,
+  "patience": 10,
+  "pos_weight": "sqrt(n_neg/n_pos)"
+ },
+ "n_folds": 14,
+ "frozen_scores_reference": "E:\\IIT KGP IEEE\\Results\\Frozen_P0_causal_lp\\scores",
+ "torch": "2.6.0+cu124"
+}

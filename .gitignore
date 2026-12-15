@@ -19,3 +19,6 @@ __pycache__/
 # Excluded from GitHub push (kept on disk)
 /Dataset/
 /New folder/
+
+# Paper kept local only
+/Paper/
